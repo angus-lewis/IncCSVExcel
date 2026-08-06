@@ -9,6 +9,11 @@ test/interop/.venv/
 test/interop/.jl-env/
 test/interop/out/
 
+# Somewhere to put the .inc files an in-Excel test run produces. They are output,
+# not fixtures — the previous seven were committed by accident and had to be
+# removed. See test/fixtures/README.md.
+test/fixtures/manual-test-out/
+
 # Logs
 *.log
 npm-debug.log*

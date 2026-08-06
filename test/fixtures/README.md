@@ -26,6 +26,10 @@ names say what should happen.
 
 Both failure messages were checked against the writer, not just predicted.
 
+Save the `.inc` files you get into **`manual-test-out/`**, which is gitignored.
+They are output, not fixtures — the seven that used to sit in this directory were
+committed by accident.
+
 **Kitchen sink** is built so one export exercises everything the writer reports:
 
 - `B3` holds a line break, so it is flattened to a space and the cell named;
