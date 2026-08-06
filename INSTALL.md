@@ -29,9 +29,11 @@ The file is here:
 
 <https://angus-lewis.github.io/IncExcel/inc-for-excel.manifest.xml>
 
-**Right-click that link and choose *Save Link As…*** (in Safari, *Download Linked
-File*). Don't just click it — most browsers will display the file's contents as a
-page of text instead of saving it.
+Click it and it should save straight to your computer.
+
+**If instead you see a page of XML**, your browser has displayed the file rather
+than saving it. Go back, **right-click the link and choose *Save Link As…*** (in
+Safari, *Download Linked File*).
 
 Save it wherever you like; your **Downloads** folder is fine. Two things to check
 afterwards:

@@ -69,6 +69,49 @@ describe("render-doc: links are repointed for the site", () => {
   });
 });
 
+// GitHub Pages serves the manifest as application/xml and allows no custom
+// headers, so without `download` a click renders it as a page of text. That is
+// the single worst failure on the site: it is the one file a user must obtain,
+// and the failure looks like success.
+describe("render-doc: the manifest link downloads rather than opens", () => {
+  const render = (md) => renderDoc(md, { current: "install.html", source: "INSTALL.md" });
+
+  test("an absolute link to it gets a download attribute", () => {
+    const html = render(
+      "# T\n\n<https://angus-lewis.github.io/IncExcel/inc-for-excel.manifest.xml>\n"
+    );
+    assert.match(html, /download="inc-for-excel\.manifest\.xml"/);
+  });
+
+  test("and is NOT opened in a new tab", () => {
+    // A download that also spawns a blank tab reads as a failure.
+    const html = render(
+      "# T\n\n<https://angus-lewis.github.io/IncExcel/inc-for-excel.manifest.xml>\n"
+    );
+    const anchor = html.match(/<a[^>]*inc-for-excel\.manifest\.xml"[^>]*>/)[0];
+    assert.doesNotMatch(anchor, /target="_blank"/);
+  });
+
+  test("a relative link to it works too", () => {
+    assert.match(render("# T\n\n[m](inc-for-excel.manifest.xml)\n"), /download=/);
+  });
+
+  test("other external links still open in a new tab", () => {
+    const html = render("# T\n\n<https://example.com/page>\n");
+    assert.match(html, /href="https:\/\/example\.com\/page" target="_blank" rel="noopener"/);
+    assert.doesNotMatch(html, /download=/);
+  });
+
+  // The real document, so the guarantee is about the page users actually get.
+  test("INSTALL.md's own link to it downloads", () => {
+    const html = renderDoc(readFileSync(new URL("../INSTALL.md", import.meta.url), "utf8"), {
+      current: "install.html",
+      source: "INSTALL.md",
+    });
+    assert.match(html, /<a href="[^"]*inc-for-excel\.manifest\.xml" download="[^"]*">/);
+  });
+});
+
 describe("render-doc: the rendered page", () => {
   const html = renderDoc("# Title\n\n## One\n\n## Two\n\nText.\n", {
     current: "install.html",

@@ -52,6 +52,14 @@ function slug(text) {
     .replace(/\s/g, "-");
 }
 
+/** The file users install. Linked from the Markdown as a plain absolute URL. */
+const MANIFEST_FILE = "inc-for-excel.manifest.xml";
+
+/** True for any link to the published manifest, however it was written. */
+function isManifestLink(href) {
+  return href.endsWith(`/${MANIFEST_FILE}`) || href === MANIFEST_FILE;
+}
+
 /** Rewrite a Markdown link target for the site. Leaves external URLs alone. */
 function rewriteHref(href) {
   if (/^(https?:|mailto:|#)/.test(href)) return href;
@@ -86,8 +94,25 @@ function createRenderer() {
     if (href) {
       const rewritten = rewriteHref(href);
       tokens[i].attrSet("href", rewritten);
-      // Off-site links open in a new tab; same-site navigation does not.
-      if (/^https?:/.test(rewritten)) {
+      if (isManifestLink(rewritten)) {
+        /*
+         * The manifest is the one link on this site that must SAVE rather than
+         * open. Pages serves it as application/xml and allows no custom headers,
+         * so there is no Content-Disposition to set — `download` is the only
+         * lever, and it works because the file is same-origin.
+         *
+         * Added here rather than written into the Markdown because Markdown
+         * cannot express an attribute, and raw HTML in the document would be
+         * stripped by GitHub's sanitiser anyway. So the Markdown stays a plain
+         * link — correct on GitHub, where right-click is still the answer — and
+         * the published page gets a real download.
+         *
+         * No target="_blank": a download that also opens a blank tab looks like
+         * a failure.
+         */
+        tokens[i].attrSet("download", MANIFEST_FILE);
+      } else if (/^https?:/.test(rewritten)) {
+        // Off-site links open in a new tab; same-site navigation does not.
         tokens[i].attrSet("target", "_blank");
         tokens[i].attrSet("rel", "noopener");
       }
