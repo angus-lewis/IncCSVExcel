@@ -1,0 +1,9 @@
+title,Sensor readings
+version,1
+,captured 2026
+[columns]
+temp,Celsius
+
+date,temp,,temp,share,ok
+2026-06-30,21.4,7,22,50%,TRUE
+2026-07-01,19.8,8,23,12.5%,FALSE

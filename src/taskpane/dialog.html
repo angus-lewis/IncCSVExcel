@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>INC for Excel</title>
+
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+    <link rel="stylesheet"
+        href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            padding: 20px 24px;
+            box-sizing: border-box;
+            background: #ffffff;
+        }
+
+        .dialog__head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* The mark carries the same meaning as the task pane's status colours. */
+        .dialog__mark {
+            flex: 0 0 auto;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .dialog--warn .dialog__mark {
+            background: #fff4ce;
+            color: #8a6a00;
+        }
+
+        .dialog--error .dialog__mark {
+            background: #fde7e9;
+            color: #a4262c;
+        }
+
+        .dialog--info .dialog__mark {
+            background: #eff6fc;
+            color: #005a9e;
+        }
+
+        .dialog__title {
+            margin: 0;
+        }
+
+        /* The message can be long — a wide sheet may rename several columns — so it
+           scrolls rather than pushing the button out of reach. It yields space to
+           the preview below, which is the part the user is here to read. */
+        .dialog__body {
+            /* Shrink-to-fit, never squeezed by the preview below: the warning is the
+               part that must be read. It scrolls only once it exceeds its share. */
+            flex: 0 0 auto;
+            overflow-y: auto;
+            max-height: 45%;
+            white-space: pre-wrap;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .dialog__preview {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            /* Without this a flex child refuses to shrink, and the pre stops scrolling. */
+            margin-top: 14px;
+        }
+
+        .dialog__preview[hidden] {
+            display: none;
+        }
+
+        .dialog__preview-title {
+            margin: 0 0 6px;
+            color: #605e5c;
+        }
+
+        /* `pre`, not `pre-wrap`: this is the file's own text, so a long line scrolls
+           rather than being re-flowed into something the file does not contain. */
+        .dialog__preview-text {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            margin: 0;
+            padding: 10px 12px;
+            background: #faf9f8;
+            border: 1px solid #edebe9;
+            border-radius: 4px;
+            font-family: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.45;
+            white-space: pre;
+        }
+
+        .dialog__foot {
+            flex: 0 0 auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding-top: 16px;
+            /* Sits at the bottom when there is spare room — i.e. when no preview is
+               shown — and directly under the preview when there is. */
+            margin-top: auto;
+        }
+
+        .dialog__foot button[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="ms-font-m ms-Fabric dialog--warn" id="dialog">
+    <div class="dialog__head">
+        <div class="dialog__mark" id="mark" aria-hidden="true">!</div>
+        <h1 class="ms-font-l dialog__title" id="title">Warning</h1>
+    </div>
+
+    <p class="dialog__body ms-font-s" id="message" role="alert"></p>
+
+    <!-- The metadata exactly as it will appear in the file. Shown only when there
+         is a preamble to show; dialog.js unhides it. -->
+    <section class="dialog__preview" id="preview" hidden>
+        <h2 class="ms-font-xs dialog__preview-title" id="preview-title">
+            The metadata that will be written:
+        </h2>
+        <pre class="dialog__preview-text" id="preview-text"></pre>
+    </section>
+
+    <div class="dialog__foot">
+        <!-- Cancel is shown only when there is something left to cancel; dialog.js
+             unhides it in confirm mode. -->
+        <button id="cancel" class="ms-Button" type="button" hidden>
+            <span class="ms-Button-label">Cancel</span>
+        </button>
+        <button id="ok" class="ms-Button ms-Button--primary" type="button">
+            <span class="ms-Button-label" id="ok-label">OK</span>
+        </button>
+    </div>
+</body>
+
+</html>

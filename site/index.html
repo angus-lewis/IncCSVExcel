@@ -1,0 +1,168 @@
+<!doctype html>
+<!--
+  The landing page. Static rather than generated from Markdown, because no
+  Markdown document says this: it addresses someone who has been sent a link and
+  wants to know what this is and how to get it, in that order.
+
+  Links are relative — the site lives under /IncExcel/, not at a domain root.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>INC for Excel — convert worksheets to and from .inc files</title>
+    <meta
+      name="description"
+      content="An Excel add-in that saves a worksheet as an INC file (CSV with a metadata header) and reads one back. Runs inside Excel; your data never leaves your machine."
+    />
+    <link rel="icon" href="assets/inc-logo-32.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img src="assets/inc-logo-32.png" alt="" width="24" height="24" />
+        INC for Excel
+      </a>
+      <nav aria-label="Main">
+        <a href="index.html" class="current" aria-current="page">Home</a>
+        <a href="install.html">Install</a>
+        <a href="behaviour.html">How it works</a>
+        <a href="https://github.com/angus-lewis/IncExcel" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <h1>Spreadsheets that explain themselves</h1>
+
+      <p class="lead">
+        INC for Excel saves a worksheet as an <strong>.inc</strong> file — an ordinary CSV with a
+        short, readable header describing what the data <em>is</em>. It reads them back too. The
+        add-in runs inside Excel, and your spreadsheet never leaves your computer.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="install.html">Install it</a>
+        <a
+          class="button secondary"
+          href="inc-for-excel.manifest.xml"
+          download="inc-for-excel.manifest.xml"
+          >Download the manifest</a
+        >
+      </div>
+      <p class="note">
+        Free and open source, MIT licensed. Works with Microsoft&nbsp;365, Office&nbsp;2016 or
+        later, and Excel in a browser.
+      </p>
+
+      <h2>What an .inc file looks like</h2>
+
+      <p>
+        A CSV, with metadata above it between two <code>---</code> lines. Anything that reads CSV
+        can still read the table; anything that understands INC also gets the description.
+      </p>
+
+      <figure class="sample">
+        <figcaption>A sheet of sensor readings, exported:</figcaption>
+        <pre><code>---
+title = Sensor readings
+version = 1
+[columns]
+temperature = Celsius
+time = seconds
+---
+time,temperature
+0,21.4
+1,21.7
+2,22</code></pre>
+      </figure>
+
+      <p>
+        The format is <strong>INC</strong> (INI-CSV), and it is not ours — it is an open
+        specification with implementations in Julia, Python and JavaScript. This add-in writes files
+        all of them can read. See the
+        <a href="https://github.com/mroughan/INCspec" target="_blank" rel="noopener"
+          >INC specification</a
+        >
+        for the format itself.
+      </p>
+
+      <h2>What it does</h2>
+
+      <ul class="cards">
+        <li>
+          <strong>Export to INC</strong>
+          Saves the active sheet as an <code>.inc</code> file. Rows above your table become the
+          metadata header; the table becomes the CSV.
+        </li>
+        <li>
+          <strong>Preview metadata</strong>
+          Shows exactly what the header will say, and writes nothing — so you can check before you
+          commit to a file.
+        </li>
+        <li>
+          <strong>Import INC</strong>
+          Reads an <code>.inc</code> file (or a plain <code>.csv</code>) into a new worksheet.
+        </li>
+      </ul>
+
+      <p>
+        Cells are written as they appear on screen, the same way Excel's own "Save As CSV" behaves.
+        Where the add-in has to change something to produce a valid file — renaming a duplicated
+        column header, say — <strong>it tells you before writing anything</strong>, and lets you
+        cancel.
+        <a href="behaviour.html">How it works</a> covers all of it, including where you tell it your
+        table starts and a caveat for Excel on Mac.
+      </p>
+
+      <h2>Your data stays with you</h2>
+
+      <p>
+        There is no server and no account. The conversion runs in Excel's own built-in browser on
+        your machine, and nothing is uploaded. Excel fetches this add-in's page each time you open
+        it, which is the only network traffic involved.
+      </p>
+
+      <h2>Open source</h2>
+
+      <p>
+        MIT licensed — you can read, copy and change it. The conversion itself is done by
+        <a href="https://github.com/mroughan/IncCSV.js" target="_blank" rel="noopener">inccsv</a>,
+        the reference JavaScript implementation of the format, so files round-trip with the Julia
+        and Python versions rather than merely resembling them.
+      </p>
+
+      <p>
+        Source and issues:
+        <a href="https://github.com/angus-lewis/IncExcel" target="_blank" rel="noopener"
+          >github.com/angus-lewis/IncExcel</a
+        >.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <p class="disclaimer">
+        <strong>Built with AI assistance, and tested on Mac only.</strong>
+        Much of this add-in was written with a large language model; see the
+        <a href="https://github.com/angus-lewis/IncExcel/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener">third-party
+        notices</a> for what the licence audit does and does not establish. It has been used and
+        checked against Excel for Mac; Excel on Windows, on the web and on iPad are implemented
+        but not verified by the author. Keep a copy of anything you care about, and please
+        <a href="https://github.com/angus-lewis/IncExcel/issues" target="_blank" rel="noopener">report what breaks</a>.
+      </p>
+      <p>
+        MIT licensed. Built on
+        <a href="https://github.com/mroughan/IncCSV.js" target="_blank" rel="noopener">inccsv</a>
+        and <a href="https://www.papaparse.com/" target="_blank" rel="noopener">Papa Parse</a>,
+        implementing the
+        <a href="https://github.com/mroughan/INCspec" target="_blank" rel="noopener"
+          >INC specification</a
+        >.
+      </p>
+      <p>
+        <a href="THIRD-PARTY-NOTICES.md">Third-party notices</a> &middot;
+        <a href="https://github.com/angus-lewis/IncExcel" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>INC for Excel</title>
+
+    <!-- Office JavaScript API -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+
+    <link rel="stylesheet"
+        href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css" />
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="ms-font-m ms-Fabric">
+    <header class="header">
+        <h1 class="ms-font-xl">INC for Excel</h1>
+        <p class="ms-font-s subtitle">Convert worksheets to and from the INC (INI-CSV) format.</p>
+    </header>
+
+    <section id="sideload-msg" class="sideload">
+        <h2 class="ms-font-l">Please
+            <a target="_blank"
+                href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing">sideload</a>
+            this add-in in Excel to use it.
+        </h2>
+    </section>
+
+    <main id="app-body" class="app-body" style="display: none;">
+        <div class="card">
+            <h2 class="ms-font-l">Export</h2>
+            <p class="ms-font-s">
+                Saves the <b>active sheet</b> as an <code>.inc</code> file. The data table becomes CSV;
+                rows above it become metadata. Formula results are saved as values (like &ldquo;Save As CSV&rdquo;).
+            </p>
+            <fieldset class="split">
+                <legend class="ms-font-s">Where the table starts</legend>
+                <label class="ms-font-s split__choice">
+                    <input type="radio" name="split-mode" id="split-mode-row" checked />
+                    Header row
+                    <input id="table-start-row" type="number" min="1" step="1" placeholder="row" />
+                </label>
+                <label class="ms-font-s split__choice">
+                    <input type="radio" name="split-mode" id="split-mode-auto" />
+                    Detect automatically
+                </label>
+                <p class="ms-font-xs split__hint">
+                    Rows above the header row become metadata. Enter the row, or choose
+                    detection, which takes the bottom-most block of non-empty rows separated
+                    by a blank row.
+                </p>
+            </fieldset>
+            <button id="export-btn" class="ms-Button ms-Button--primary">
+                <span class="ms-Button-label">Export active sheet to .inc</span>
+            </button>
+            <!-- Same reading and checking as Export, stopping before the file. -->
+            <button id="preview-btn" class="ms-Button button--secondary">
+                <span class="ms-Button-label">Preview metadata</span>
+            </button>
+        </div>
+
+        <div class="card">
+            <h2 class="ms-font-l">Import</h2>
+            <p class="ms-font-s">
+                Reads an <code>.inc</code> (or <code>.csv</code>) file into a new worksheet.
+            </p>
+            <input id="import-file" type="file" accept=".inc,.csv,.txt,text/csv,text/plain" />
+            <button id="import-btn" class="ms-Button ms-Button--primary" disabled>
+                <span class="ms-Button-label">Import into new sheet</span>
+            </button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <footer class="footer ms-font-xs">
+            <a target="_blank" href="https://github.com/angus-lewis/IncExcel">INC for Excel</a>
+            &middot; MIT &middot;
+            <a target="_blank"
+                href="https://github.com/angus-lewis/IncExcel/blob/main/THIRD-PARTY-NOTICES.md">third-party
+                notices</a>
+        </footer>
+    </main>
+</body>
+
+</html>

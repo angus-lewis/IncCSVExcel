@@ -1,0 +1,341 @@
+/*
+ * One stylesheet for every page on the site, copied verbatim rather than built.
+ *
+ * No web fonts and no CDN: the pages are small, they load instantly from the
+ * system font stack, and the add-in's own promise is that nothing about it
+ * phones home. A landing page that pulls a font from a third party would be a
+ * quiet exception to that.
+ */
+
+:root {
+  --ink: #1b1b1f;
+  --ink-soft: #55555f;
+  --line: #e2e2e8;
+  --bg: #ffffff;
+  --bg-soft: #f7f7fa;
+  --accent: #1a6b3c; /* the INC logo's green */
+  --accent-ink: #ffffff;
+  --code-bg: #f2f2f6;
+  --warn-bg: #fff8e6;
+  --warn-line: #e6c65c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6e6ea;
+    --ink-soft: #a6a6b0;
+    --line: #33333c;
+    --bg: #17171b;
+    --bg-soft: #1e1e24;
+    --accent: #4caf7d;
+    --accent-ink: #10261a;
+    --code-bg: #23232a;
+    --warn-bg: #2d2716;
+    --warn-line: #7a6420;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.65 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- chrome ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem clamp(1rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.site-header nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.site-header nav a.current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem clamp(1rem, 5vw, 3rem);
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0.35rem 0;
+}
+
+/* ---------- shared typography ---------- */
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 2.25rem 0 0.75rem;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+code {
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.94rem;
+}
+
+th,
+td {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--bg-soft);
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-bg);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- generated document pages ---------- */
+
+.doc {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 5vw, 3rem) 0;
+}
+
+.doc li {
+  margin: 0.3rem 0;
+}
+
+.toc {
+  margin: 0 0 2.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-size: 0.94rem;
+}
+
+.toc h2 {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.toc ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+/* ---------- landing page ---------- */
+
+.hero {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3.5rem clamp(1rem, 5vw, 3rem) 0;
+}
+
+.hero p.lead {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  filter: brightness(1.08);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.cards strong {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.sample {
+  margin: 1.5rem 0;
+}
+
+.sample figcaption {
+  margin-bottom: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+/* The AI-assistance and platform-testing note, in every footer. Set apart from
+   the licence lines below it without shouting: it is a caveat a reader should
+   meet once, not an alarm they learn to scroll past. */
+.disclaimer {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--ink);
+  max-width: 46rem;
+}

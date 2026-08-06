@@ -1,0 +1,88 @@
+name: Deploy to GitHub Pages
+
+# Every push to main deploys. The contract that makes this safe is that
+# **main is always releasable** — anything not ready to be served lives on a
+# branch until it is.
+#
+# The alternative was to gate deploys behind a tag, and it was rejected for a
+# specific reason: Pages replaces the WHOLE site on every deploy, so there is no
+# such thing as publishing only the pages under site/. A tag gate would therefore
+# mean a typo on the landing page could not be fixed without cutting a release,
+# and the pages would rot. Deploying from main keeps them editable; keeping main
+# releasable keeps that honest.
+#
+# A tag still marks a release — it just labels one rather than permitting it:
+#
+#     npm version 1.0.1 --no-git-tag-version && git commit -am "Release 1.0.1"
+#     git tag -a v1.0.1 -m "Release 1.0.1" && git push origin main v1.0.1
+#
+# If holding finished work on main ever becomes normal, the fix is to build the
+# add-in from the last tag and overlay site/ from main — which the app/ vs root
+# split in webpack.config.js is already shaped for.
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  workflow_dispatch: # manual re-deploy of whatever ref you pick
+
+# Allow the GITHUB_TOKEN to deploy to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; don't cancel a run that is mid-deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # The tag no longer permits the deploy, but it still names it, and a name
+      # that disagrees with the package is worse than no name. Checked before
+      # anything is built: failing here costs a re-tag, failing after publication
+      # costs a wrong version served.
+      #
+      # package.json only. The manifest's <Version> is a different number with
+      # different rules — Office rejects anything below 1.0 and uses it to detect
+      # that an installed add-in changed — so it is deliberately not tied to this.
+      - name: Tag must match package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          pkg="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$pkg" ]; then
+            echo "::error::Tag v$tag does not match package.json version $pkg."
+            echo "Set them to the same value, delete the tag, and tag again."
+            exit 1
+          fi
+          echo "Releasing v$pkg"
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run validate
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

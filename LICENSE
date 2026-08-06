@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 ALEWIS
+Copyright (c) 2026 Angus Lewis
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Note on authorship
+------------------
+
+Much of this software was written with the assistance of a large language model.
+Such models are trained on public source code and can reproduce material they
+have seen, without either the model or the author recognising it. No exhaustive
+check for that is possible; none has been made, and none is claimed. See
+THIRD-PARTY-NOTICES.md for what the project's licence audit does and does not
+establish.
+
+The MIT grant above stands. If a rights-holder identifies material of theirs
+here, the intent is to attribute or remove it — please open an issue at
+https://github.com/angus-lewis/IncExcel/issues.
